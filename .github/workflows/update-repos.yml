@@ -1,0 +1,40 @@
+name: Atualizar repositórios do portfólio
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # todo dia, 06:17 no horário de Brasília
+  workflow_dispatch:        # permite rodar manualmente na aba Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-repos
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Buscar repositórios no GitHub
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_repos.py
+
+      - name: Commitar se houve mudança
+        run: |
+          if [ -n "$(git status --porcelain assets/data/repos.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/data/repos.json
+            git commit -m "chore: atualiza lista de repositórios do portfólio"
+            git push
+          else
+            echo "Nada novo."
+          fi

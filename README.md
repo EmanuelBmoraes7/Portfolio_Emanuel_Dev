@@ -16,6 +16,7 @@ Palmas — Tocantins, Brasil
 - **Avatar holográfico** — moldura hexagonal animada com scanline e status de "codando".
 - **WebGL** — icosaedro wireframe e nuvem de partículas com Three.js.
 - **Projetos dinâmicos** — cards filtráveis por categoria (Backend, AI, DSA, Web, Game) com modal de detalhes.
+- **Atualização automática** — repositórios novos do GitHub viram cards sozinhos (veja abaixo).
 - **Contato via WhatsApp** — formulário que monta a mensagem e abre a conversa.
 - **Download de currículo** em PDF.
 - **Responsivo** e com acessibilidade básica (`prefers-reduced-motion`, navegação por teclado).
@@ -40,6 +41,19 @@ portfolio/
 ```
 
 Separação de responsabilidades: **estrutura** (HTML), **estilo** (CSS) e **comportamento** (JS) em arquivos independentes. Os dados (projetos, certificações, trajetória) ficam centralizados em objetos no início de `app.js`, facilitando a manutenção — para atualizar um projeto, basta editar um objeto.
+
+---
+
+## 🔄 Atualização automática de projetos
+
+Um workflow do GitHub Actions (`.github/workflows/update-repos.yml`) roda **todo dia** (e manualmente em *Actions → Run workflow*), executa `scripts/update_repos.py` e salva os repositórios públicos em `assets/data/repos.json`. Se algo mudou, ele faz o commit e o Netlify republica o site.
+
+No carregamento, `app.js` lê esse arquivo e cria um card para cada repositório que **ainda não está** em `PROJECTS`. Os projetos escritos à mão continuam com prioridade e texto próprio.
+
+- **Dar destaque a um repo:** crie o objeto em `PROJECTS` (`assets/js/app.js`) — o card automático some.
+- **Esconder um repo:** adicione o nome em `exclude` no `scripts/repos-config.json`, ou ponha o tópico `portfolio-hide` no repositório.
+- **Categoria automática:** vem dos tópicos do repo (`game`, `ai`, `dsa`, `web`, `backend`) ou da linguagem principal. Preencha a *description* e os *topics* no GitHub para o card ficar bom.
+- **Rodar localmente:** `python3 scripts/update_repos.py`
 
 ---
 
