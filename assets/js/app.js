@@ -136,6 +136,53 @@ const PROJECTS=[
    detail:{en:"An enrollment form with well-organized fields, basic validation and a clean visual layout. A practice project on forms and usability in front-end.",pt:"Formulário de matrícula com campos bem organizados, validação básica e layout visual limpo. Projeto de prática de formulários e usabilidade em front-end."}}
 ];
 
+/* ---- Repositórios automáticos ------------------------------------------------
+ * assets/data/repos.json é regenerado todo dia pelo GitHub Actions
+ * (scripts/update_repos.py). Repositórios que ainda não estão em PROJECTS
+ * entram sozinhos como cards. Para dar destaque/texto próprio a um deles,
+ * basta criar o objeto em PROJECTS acima — ele passa a ter prioridade.
+ * Para esconder um repo: adicione em scripts/repos-config.json ("exclude")
+ * ou ponha o tópico "portfolio-hide" no repositório do GitHub.
+ * ----------------------------------------------------------------------- */
+const AUTO_ACCENTS=[C.cyan,C.purple,C.magenta,C.lime,C.pink];
+const WEB_LANGS=["HTML","CSS","SCSS","JavaScript","TypeScript","Vue"];
+function repoType(r){
+  const tp=(r.topics||[]).map(x=>x.toLowerCase());
+  const has=a=>tp.some(x=>a.includes(x));
+  if(has(["game","games","jogo"]))return "Game";
+  if(has(["ai","ia","llm","machine-learning"]))return "AI";
+  if(has(["dsa","data-structures","algorithms","estrutura-de-dados"]))return "DSA";
+  if(has(["web","frontend","front-end"]))return "Web";
+  if(has(["backend","api","fastapi"]))return "Backend";
+  if(WEB_LANGS.includes(r.language))return "Web";
+  if(r.language==="Jupyter Notebook")return "AI";
+  if(r.language==="Python")return "Backend";
+  return "Other";
+}
+function repoToProject(r,i){
+  const lang=r.language||"";
+  const name=r.name.replace(/[-_]+/g," ").replace(/\s+/g," ").trim().replace(/^./,c=>c.toUpperCase());
+  const d=r.description||"";
+  const desc=d?{en:d,pt:d}:{en:`${lang||"Code"} repository on GitHub.`,pt:`Repositório ${lang?"em "+lang+" ":""}no GitHub.`};
+  const cat=lang?`${lang} · GitHub`:"GitHub";
+  const demo=/^https?:\/\//i.test(r.homepage||"")?r.homepage:null;
+  return {type:repoType(r),accent:AUTO_ACCENTS[i%AUTO_ACCENTS.length],live:!!demo,auto:true,repo:r.url,demo,
+    stack:[lang,...(r.topics||[])].filter(Boolean).slice(0,4),
+    cat:{en:cat,pt:cat},name:{en:name,pt:name},desc,detail:desc};
+}
+function updateProjectCount(){const el=document.getElementById("m-projects");if(el)el.textContent=PROJECTS.length;}
+async function loadAutoRepos(){
+  try{
+    const res=await fetch("assets/data/repos.json",{cache:"no-cache"});
+    if(!res.ok)return;
+    const repos=await res.json();
+    const known=new Set(PROJECTS.map(p=>(p.repo||"").toLowerCase()));
+    const fresh=repos.filter(r=>r&&r.url&&r.name&&!known.has(r.url.toLowerCase()));
+    fresh.forEach((r,i)=>PROJECTS.push(repoToProject(r,i)));
+    if(fresh.length){updateProjectCount();renderFilters();paint(window.__f||"__all");}
+  }catch(e){console.warn("repos.json indisponível:",e);}
+}
+
 const LOCKED={accent:C.lime};
 
 const JOURNEY=[
@@ -249,7 +296,7 @@ function renderAboutSide(){
 }
 function renderFilters(){
   const types=["__all",...new Set(PROJECTS.map(p=>p.type))];
-  const labels={"__all":t("filt_all"),Backend:"Backend",AI:"AI",DSA:"DSA",Web:"Web",Game:"Game"};
+  const labels={"__all":t("filt_all"),Backend:"Backend",AI:"AI",DSA:"DSA",Web:"Web",Game:"Game",Other:LANG==="pt"?"Outros":"Other"};
   document.getElementById("filters").innerHTML=types.map((c,i)=>`<button data-c="${c}" class="sfx ${(window.__f||"__all")===c?"on":""}">${labels[c]||c}</button>`).join("");
   document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{window.__f=b.dataset.c;
     document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));paint(b.dataset.c);});
@@ -372,6 +419,8 @@ const CODING={en:["coding","git push","debugging","building API","deploying"],pt
 
 /* ============ INIT ============ */
 window.__f="__all";
+updateProjectCount();
+loadAutoRepos();
 try{
   applyI18n();
 }catch(e){
