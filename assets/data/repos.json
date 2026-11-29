@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "name": "poo-strategy-futebol",
+    "url": "https://github.com/EmanuelBmoraes7/poo-strategy-futebol",
+    "description": "",
+    "language": "Python",
+    "topics": [],
+    "homepage": "",
+    "pushed_at": "2026-11-29T13:02:50Z",
+    "created_at": "2026-11-29T13:02:12Z"
+  },
+  {
+    "name": "projeto-redes-aws",
+    "url": "https://github.com/EmanuelBmoraes7/projeto-redes-aws",
+    "description": "Portal de notícias em 3 VMs EC2 (Ubuntu 26.04): Nginx com TLS na 8443, Flask/Gunicorn e PostgreSQL, Security Groups encadeados. Projeto final Redes II.",
+    "language": "Shell",
+    "topics": [],
+    "homepage": "",
+    "pushed_at": "2026-11-27T22:27:22Z",
+    "created_at": "2026-11-27T14:02:20Z"
+  },
+  {
+    "name": "LLMlocal_com_chat_e_FastAPI",
+    "url": "https://github.com/EmanuelBmoraes7/LLMlocal_com_chat_e_FastAPI",
+    "description": "",
+    "language": "Python",
+    "topics": [],
+    "homepage": "",
+    "pushed_at": "2026-08-03T16:10:07Z",
+    "created_at": "2026-08-03T16:01:14Z"
+  },
+  {
+    "name": "FastAPI",
+    "url": "https://github.com/EmanuelBmoraes7/FastAPI",
+    "description": "",
+    "language": "Python",
+    "topics": [],
+    "homepage": "",
+    "pushed_at": "2026-07-30T15:58:48Z",
+    "created_at": "2026-07-30T15:58:19Z"
+  },
+  {
+    "name": "Arvore-playoff-championsleague",
+    "url": "https://github.com/EmanuelBmoraes7/Arvore-playoff-championsleague",
+    "description": "",
+    "language": "Python",
+    "topics": [],
+    "homepage": "",
+    "pushed_at": "2026-06-24T19:28:28Z",
+    "created_at": "2026-06-24T19:07:45Z"
+  },
+  {
+    "name": "api-previsao-tempo",
+    "url": "https://github.com/EmanuelBmoraes7/api-previsao-tempo",
+    "description": "",
+    "language": "Python",
+    "topics": [],
+    "homepage": "",
+    "pushed_at": "2026-06-23T20:10:35Z",
+    "created_at": "2026-06-23T19:45:14Z"
+  },
+  {
+    "name": "LandingPage-da-Fiat",
+    "url": "https://github.com/EmanuelBmoraes7/LandingPage-da-Fiat",
+    "description": "landing page",
+    "language": "",
+    "topics": [],
+    "homepage": "https://autoviasitefinal.netlify.app/",
+    "pushed_at": "2026-06-22T11:50:19Z",
+    "created_at": "2026-06-09T12:44:55Z"
+  },
+  {
+    "name": "Formulario-de-matricula",
+    "url": "https://github.com/EmanuelBmoraes7/Formulario-de-matricula",
+    "description": "",
+    "language": "HTML",
+    "topics": [],
+    "homepage": "",
+    "pushed_at": "2026-05-14T21:57:10Z",
+    "created_at": "2026-04-29T18:26:39Z"
+  },
+  {
+    "name": "Lista-telefonica",
+    "url": "https://github.com/EmanuelBmoraes7/Lista-telefonica",
+    "description": "lista telefonica com arraylist",
+    "language": "Python",
+    "topics": [],
+    "homepage": "",
+    "pushed_at": "2026-04-27T14:41:30Z",
+    "created_at": "2026-04-27T14:39:04Z"
+  },
+  {
+    "name": "Projeto-Portal-de-noticias",
+    "url": "https://github.com/EmanuelBmoraes7/Projeto-Portal-de-noticias",
+    "description": "",
+    "language": "HTML",
+    "topics": [],
+    "homepage": "https://emanuelbmoraes7.github.io/Projeto-Portal-de-noticias/",
+    "pushed_at": "2026-04-24T21:02:36Z",
+    "created_at": "2026-04-22T19:23:24Z"
+  },
+  {
+    "name": "Projeto-Pagina-de-receita",
+    "url": "https://github.com/EmanuelBmoraes7/Projeto-Pagina-de-receita",
+    "description": "",
+    "language": "HTML",
+    "topics": [],
+    "homepage": "https://emanuelbmoraes7.github.io/Projeto-Pagina-de-receita/",
+    "pushed_at": "2026-04-24T20:46:48Z",
+    "created_at": "2026-04-17T18:13:21Z"
+  },
+  {
+    "name": "Projeto-Travelgram",
+    "url": "https://github.com/EmanuelBmoraes7/Projeto-Travelgram",
+    "description": "",
+    "language": "HTML",
+    "topics": [],
+    "homepage": "https://emanuelbmoraes7.github.io/Projeto-Travelgram/",
+    "pushed_at": "2026-04-20T21:26:01Z",
+    "created_at": "2026-04-20T18:43:59Z"
+  }
+]
