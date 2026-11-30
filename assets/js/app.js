@@ -22,7 +22,7 @@ const esc=s=>(s||"").replace(/[<>&]/g,m=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[m]
 const I18N={
   en:{
     enter:"⛧ ENTER THE GRID ⛧",status:"SYSTEM ONLINE · PALMAS_TO // BR",
-    nav_home:"HOME",nav_about:"ABOUT",nav_projects:"PROJECTS",nav_journey:"JOURNEY",nav_certs:"CERTS",nav_contact:"CONTACT",
+    nav_home:"HOME",nav_about:"ABOUT",nav_projects:"PROJECTS",nav_net:"NETWORKS",nav_journey:"JOURNEY",nav_certs:"CERTS",nav_contact:"CONTACT",
     cta_projects:"View Projects",cta_cv:"⬇ Download CV",cta_contact:"Contact",
     m_projects:"PROJECTS",m_certs:"CERTIFICATIONS",m_grad:"GRADUATION",
     ab_eyebrow:"01 · About",ab_title:'Complex problems into <span class="a">clean</span>, <span class="b">tested</span> code.',
@@ -30,11 +30,16 @@ const I18N={
     ab_p2:"I work with <b>PostgreSQL, Docker and automated tests (BDD/TDD)</b> integrated into CI/CD, plus applied data structures — binary trees, simulations and recommendation systems. I turn complex problems into <b>readable, tested and maintainable code</b>.",
     pr_eyebrow:"02 · Mission archive",pr_title:'Featured <span class="a">projects</span>.',
     pr_lead:"REST APIs, data automation and applied data structures. Click any card for the full dossier.",
-    jr_eyebrow:"03 · Journey",jr_title:'Experience & <span class="b">Education</span>.',
-    ce_eyebrow:"04 · Credentials",ce_title:"Certifications.",
-    co_eyebrow:"05 · Transmission",co_title:'Let\'s <span class="a">connect</span>.',
+    jr_eyebrow:"04 · Journey",jr_title:'Experience & <span class="b">Education</span>.',
+    ce_eyebrow:"05 · Credentials",ce_title:"Certifications.",
+    co_eyebrow:"06 · Transmission",co_title:'Let\'s <span class="a">connect</span>.',
     co_lead:"Open to internships, projects and collaborations. Send a message straight to my WhatsApp.",
     co_send:"Send via WhatsApp →",ph_name:"Your name",ph_msg:"Your message...",
+    nw_eyebrow:"03 · Networks",nw_title:'Cloud <span class="a">networking</span> on AWS.',
+    nw_lead:"Final project for the Networks course: a news portal on three EC2 machines (database, reverse proxy and application) in the same VPC, talking only over private IPs and exposed to the internet through HTTPS alone.",
+    nw_dec:"Technical decisions",nw_shot:"The portal live on the 3-VM infrastructure.",
+    nw_note:"The whole infrastructure is provisioned by a single script in AWS CloudShell, with no containers, and a second script removes everything to stop billing.",
+    nw_repo:"Code on GitHub ↗",nw_guide:"Step-by-step guide ↗",nw_inbound:"Inbound",
     foot_by:"Developed by",foot_hint:"psst — try",coding:"coding",
     filt_all:"All",
     live:"● LIVE",open_dossier:"> open dossier",view_live:"View live ↗",view_repo:"Code on GitHub ↗",private_repo:"Private repository",
@@ -42,7 +47,7 @@ const I18N={
   },
   pt:{
     enter:"⛧ ENTRAR NA GRID ⛧",status:"SISTEMA ONLINE · PALMAS_TO // BR",
-    nav_home:"INÍCIO",nav_about:"SOBRE",nav_projects:"PROJETOS",nav_journey:"TRAJETÓRIA",nav_certs:"CERTIFICAÇÕES",nav_contact:"CONTATO",
+    nav_home:"INÍCIO",nav_about:"SOBRE",nav_projects:"PROJETOS",nav_net:"REDES",nav_journey:"TRAJETÓRIA",nav_certs:"CERTIFICAÇÕES",nav_contact:"CONTATO",
     cta_projects:"Ver Projetos",cta_cv:"⬇ Baixar CV",cta_contact:"Contato",
     m_projects:"PROJETOS",m_certs:"CERTIFICAÇÕES",m_grad:"FORMATURA",
     ab_eyebrow:"01 · Sobre",ab_title:'Problemas complexos em código <span class="a">limpo</span> e <span class="b">testado</span>.',
@@ -50,11 +55,16 @@ const I18N={
     ab_p2:"Trabalho com <b>PostgreSQL, Docker e testes automatizados (BDD/TDD)</b> integrados a CI/CD, além de estruturas de dados aplicadas — árvores binárias, simulações e sistemas de recomendação. Transformo problemas complexos em <b>código legível, testado e fácil de manter</b>.",
     pr_eyebrow:"02 · Arquivo de missões",pr_title:'Projetos em <span class="a">destaque</span>.',
     pr_lead:"APIs REST, automação de dados e estruturas de dados aplicadas. Clique num card para o dossiê completo.",
-    jr_eyebrow:"03 · Trajetória",jr_title:'Experiência & <span class="b">Educação</span>.',
-    ce_eyebrow:"04 · Credenciais",ce_title:"Certificações.",
-    co_eyebrow:"05 · Transmissão",co_title:'Vamos <span class="a">conectar</span>.',
+    jr_eyebrow:"04 · Trajetória",jr_title:'Experiência & <span class="b">Educação</span>.',
+    ce_eyebrow:"05 · Credenciais",ce_title:"Certificações.",
+    co_eyebrow:"06 · Transmissão",co_title:'Vamos <span class="a">conectar</span>.',
     co_lead:"Aberto a estágios, projetos e colaborações. Envie uma mensagem direto pro meu WhatsApp.",
     co_send:"Enviar via WhatsApp →",ph_name:"Seu nome",ph_msg:"Sua mensagem...",
+    nw_eyebrow:"03 · Redes",nw_title:'<span class="a">Redes</span> em nuvem na AWS.',
+    nw_lead:"Projeto final da disciplina de Redes: um portal de notícias em três máquinas EC2 (banco de dados, proxy reverso e aplicação) na mesma VPC, conversando só por IP privado e exposto à internet apenas por HTTPS.",
+    nw_dec:"Decisões técnicas",nw_shot:"O portal no ar sobre a infraestrutura de 3 VMs.",
+    nw_note:"Toda a infraestrutura sobe com um único script no AWS CloudShell, sem containers, e um segundo script remove tudo para parar a cobrança.",
+    nw_repo:"Código no GitHub ↗",nw_guide:"Passo a passo ↗",nw_inbound:"Entrada",
     foot_by:"Desenvolvido por",foot_hint:"psst — experimente",coding:"codando",
     filt_all:"Todos",
     live:"● LIVE",open_dossier:"> abrir dossiê",view_live:"Ver ao vivo ↗",view_repo:"Código no GitHub ↗",private_repo:"Repositório privado",
@@ -284,7 +294,7 @@ function applyI18n(){
   document.documentElement.lang=LANG;
   document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");el.innerHTML=t(k);});
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.getAttribute("data-i18n-ph")));
-  renderAboutSide();renderChips();renderFilters();paint(window.__f||"__all");renderTimeline();renderCerts();
+  renderAboutSide();renderChips();renderFilters();paint(window.__f||"__all");renderTimeline();renderCerts();renderNetworks();
   document.querySelectorAll("#lang [data-lang]").forEach(s=>s.classList.toggle("on",s.dataset.lang===LANG));
 }
 function L(o){return typeof o==="object"?(o[LANG]||o.en):o;}
@@ -317,6 +327,12 @@ function paint(f){
     c.onclick=()=>openModal(PROJECTS[c.dataset.i]);
   });
 }
+function renderNetworks(){
+  const tiers=document.getElementById("net-tiers");if(!tiers)return;
+  tiers.innerHTML=NET_TIERS.map(v=>`<div class="net-tier"><div class="nm">${esc(v.name)}</div><div class="ip">${esc(v.ip)}</div><div class="rl">${esc(L(v.role))}</div><div class="ib"><span>${t("nw_inbound")}</span> ${esc(L(v.inb))}</div></div>`).join("");
+  document.getElementById("net-decisions").innerHTML=NET_DECISIONS.map(d=>`<div class="net-dec"><h4>${esc(L(d.h))}</h4><p>${esc(L(d.p))}</p></div>`).join("");
+  document.getElementById("net-chips").innerHTML=NET_STACK.map(x=>`<span class="chip sfx">${esc(x)}</span>`).join("");
+}
 function renderTimeline(){
   document.getElementById("timeline").innerHTML=JOURNEY.map(j=>
     `<div class="tl ${j.kind==="edu"?"edu":""}"><div class="dot"></div>
@@ -331,6 +347,22 @@ function renderCerts(){
       : `<div class="cert sfx">${inner}</div>`;
   }).join("");
 }
+
+/* ============ REDES (projeto AWS) ============ */
+const NET_TIERS=[
+  {name:"vm02-proxy",ip:"10.0.1.20 + Elastic IP",role:{en:"Reverse proxy · Nginx terminates TLS",pt:"Proxy reverso · Nginx termina o TLS"},inb:{en:"8443 and 22 from anywhere",pt:"8443 e 22 de qualquer lugar"}},
+  {name:"vm03-app",ip:"10.0.1.30",role:{en:"News portal · Flask + Gunicorn",pt:"Portal de notícias · Flask + Gunicorn"},inb:{en:"8000 only from proxy-sg, 22",pt:"8000 só do proxy-sg, 22"}},
+  {name:"vm01-db",ip:"10.0.1.10",role:{en:"Database · PostgreSQL",pt:"Banco de dados · PostgreSQL"},inb:{en:"5432 only from app-sg, 22",pt:"5432 só do app-sg, 22"}}
+];
+const NET_DECISIONS=[
+  {h:{en:"Chained Security Groups",pt:"Security Groups encadeados"},p:{en:"Each internal rule uses the previous tier's Security Group as its source, not an IP. The internet only reaches the proxy, and the proxy cannot open a connection to the database (tested).",pt:"A origem de cada regra interna é o Security Group da camada anterior, não um IP. Da internet só se chega ao proxy, e o proxy não consegue abrir conexão com o banco (testado)."}},
+  {h:{en:"Defense in depth on the database",pt:"Defesa em profundidade no banco"},p:{en:"Besides the Security Group, pg_hba.conf only accepts the application user from 10.0.1.30/32, with scram-sha-256.",pt:"Além do Security Group, o pg_hba.conf só aceita o usuário da aplicação vindo de 10.0.1.30/32, com scram-sha-256."}},
+  {h:{en:"TLS without opening port 80",pt:"TLS sem abrir a porta 80"},p:{en:"Let's Encrypt with DNS-01 validation: Certbot hooks write the TXT record through the DuckDNS API, and renewal is automatic.",pt:"Let's Encrypt com validação DNS-01: hooks do Certbot gravam o registro TXT pela API do DuckDNS, e a renovação é automática."}},
+  {h:{en:"Stable public address",pt:"Endereço público estável"},p:{en:"An Elastic IP on the proxy keeps the DNS record valid when the VM restarts. It is attached to a network interface created before the instance.",pt:"Um Elastic IP no proxy mantém o registro DNS válido quando a VM reinicia. Ele fica numa interface de rede criada antes da instância."}},
+  {h:{en:"One public subnet, no NAT",pt:"Uma sub-rede pública, sem NAT"},p:{en:"All VMs need apt, and this design avoids the paid NAT Gateway. Isolation comes from the Security Groups.",pt:"Todas as VMs precisam do apt, e esse desenho dispensa o NAT Gateway (pago). O isolamento fica por conta dos Security Groups."}},
+  {h:{en:"Hardened SSH and services",pt:"SSH e serviços endurecidos"},p:{en:"Key-only SSH (ed25519), no passwords, no root login. Gunicorn runs under systemd with Restart=always and its own system user; secrets live in a 600-permission .env.",pt:"SSH só com chave (ed25519), sem senha e sem login de root. O Gunicorn roda no systemd com Restart=always e usuário próprio; os segredos ficam num .env com permissão 600."}}
+];
+const NET_STACK=["AWS EC2","VPC","Security Groups","Elastic IP","Ubuntu Server 26.04","Nginx","Let's Encrypt","PostgreSQL","Flask","Gunicorn","systemd","Bash / AWS CLI"];
 
 /* ============ MODAL ============ */
 function openModal(p){
@@ -432,5 +464,6 @@ try{
   try{paint("__all");}catch(_){}
   try{renderTimeline();}catch(_){}
   try{renderCerts();}catch(_){}
+  try{renderNetworks();}catch(_){}
   document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
 }
