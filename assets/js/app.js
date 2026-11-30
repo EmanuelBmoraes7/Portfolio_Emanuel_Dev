@@ -78,6 +78,12 @@ function t(k){return (I18N[LANG][k]!==undefined?I18N[LANG][k]:I18N.en[k])||k;}
 const SKILLS=["Python","FastAPI","PostgreSQL","Docker","AWS","REST APIs","Pydantic","JWT","Clean Architecture","pytest / BDD","Playwright","Git & CI/CD","React","TypeScript"];
 
 const PROJECTS=[
+  {type:"Backend",accent:C.pink,live:false,dz:"rotina",repo:"https://github.com/EmanuelBmoraes7/rotina-plus",demo:null,
+   stack:["FastAPI","SQLite","WhatsApp","Google Calendar"],
+   cat:{en:"Full-stack · Productivity",pt:"Full-stack · Produtividade"},
+   name:{en:"Rotina+ (Routine Planner)",pt:"Rotina+ (Planejador de Rotina)"},
+   desc:{en:"Paste the month's commitments and get a day-by-day, hour-by-hour routine, with WhatsApp alerts and calendar sync.",pt:"Cole os compromissos do mês e receba a rotina dia a dia, hora a hora, com avisos no WhatsApp e sincronização com o calendário."},
+   detail:{en:"A routine planner: you paste the month's events, fixed routines and tasks with deadlines in plain text, and the app builds the schedule day by day, hour by hour. Tasks are fitted into free slots automatically, alerts go out on WhatsApp before each block ends, and the plan syncs with Google Calendar or exports as .ics.",pt:"Um planejador de rotina: você cola em texto simples os eventos do mês, as rotinas fixas e as tarefas com prazo, e o app monta a agenda dia a dia, hora a hora. As tarefas são encaixadas sozinhas nos horários livres, os avisos chegam no WhatsApp antes de cada bloco acabar, e a rotina sincroniza com o Google Agenda ou sai em .ics."}},
   {type:"Cloud",accent:C.lime,live:false,net:true,repo:"https://github.com/EmanuelBmoraes7/projeto-redes-aws",demo:null,
    stack:["AWS EC2","VPC","Nginx + TLS","PostgreSQL"],
    cat:{en:"Networks · AWS Cloud",pt:"Redes · Nuvem AWS"},
@@ -379,6 +385,14 @@ const NET_STACK=["AWS EC2","VPC","Security Groups","Elastic IP","Ubuntu Server 2
 /* ============ DOSSIÊS (conteúdo ampliado de cada card) ============ */
 const B=(en,pt)=>({en,pt});
 const DOSSIERS={
+  rotina:{
+    flow:[["Text input","month in plain text"],["Parser","events · routines · tasks"],["Planner","fits free slots"],["SQLite","plan"],["Alerts","WhatsApp · Google · .ics"]],
+    feats:[
+      [B("Write it like you talk","Escreve como fala"),B("A parser understands lines like \"seg-sex 08:00-14:00 Estágio\" or \"tarefa: Estudar | 10h | até 09/12 | alta\".","Um parser entende linhas como \"seg-sex 08:00-14:00 Estágio\" ou \"tarefa: Estudar | 10h | até 09/12 | alta\".")],
+      [B("Automatic planner","Planejador automático"),B("Tasks fill the free windows by preferred period, priority and deadline, spread evenly until the due date, respecting lunch, breaks and a daily focus limit.","As tarefas ocupam as janelas livres por período preferido, prioridade e prazo, distribuídas até a data limite, respeitando almoço, intervalos e um limite de foco por dia.")],
+      [B("WhatsApp alerts","Avisos no WhatsApp"),B("A background loop in the server sends messages at the start, at 20 and 5 minutes left and at the end, already naming the next activity.","Um loop em segundo plano no servidor manda mensagem no início, quando faltam 20 e 5 minutos e no fim, já dizendo a próxima atividade.")],
+      [B("Calendar both ways","Calendário nos dois sentidos"),B("Exports .ics with alarms and syncs with Google Calendar through OAuth: sends the routine and imports existing commitments as fixed events.","Exporta .ics com alarmes e sincroniza com o Google Agenda via OAuth: envia a rotina e importa os compromissos como eventos fixos.")]],
+    run:"pip install -r requirements.txt\ncp .env.example .env\nuvicorn app.main:app --reload   # http://localhost:8000\npytest -q   # 20 tests"},
   weather:{
     flow:[["Client","Swagger /docs"],["FastAPI","main.py"],["Open-Meteo","Palmas · TO"],["PostgreSQL","Docker"]],
     feats:[
