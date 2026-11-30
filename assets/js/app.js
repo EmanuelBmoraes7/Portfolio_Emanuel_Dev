@@ -35,7 +35,7 @@ const I18N={
     co_eyebrow:"05 · Transmission",co_title:'Let\'s <span class="a">connect</span>.',
     co_lead:"Open to internships, projects and collaborations. Send a message straight to my WhatsApp.",
     co_send:"Send via WhatsApp →",ph_name:"Your name",ph_msg:"Your message...",
-    nw_cat:"Networks · AWS Cloud",nw_title:"Cloud networking on AWS",
+    nw_cat:"Networks · AWS Cloud",dz_flow:"How it works",dz_feats:"Highlights",dz_run:"How to run",nw_title:"Cloud networking on AWS",
     nw_lead:"Final project for the Networks course: a news portal on three EC2 machines (database, reverse proxy and application) in the same VPC, talking only over private IPs and exposed to the internet through HTTPS alone.",
     nw_dec:"Technical decisions",nw_shot:"The portal live on the 3-VM infrastructure.",
     nw_note:"The whole infrastructure is provisioned by a single script in AWS CloudShell, with no containers, and a second script removes everything to stop billing.",
@@ -60,7 +60,7 @@ const I18N={
     co_eyebrow:"05 · Transmissão",co_title:'Vamos <span class="a">conectar</span>.',
     co_lead:"Aberto a estágios, projetos e colaborações. Envie uma mensagem direto pro meu WhatsApp.",
     co_send:"Enviar via WhatsApp →",ph_name:"Seu nome",ph_msg:"Sua mensagem...",
-    nw_cat:"Redes · Nuvem AWS",nw_title:"Redes em nuvem na AWS",
+    nw_cat:"Redes · Nuvem AWS",dz_flow:"Como funciona",dz_feats:"Destaques",dz_run:"Como rodar",nw_title:"Redes em nuvem na AWS",
     nw_lead:"Projeto final da disciplina de Redes: um portal de notícias em três máquinas EC2 (banco de dados, proxy reverso e aplicação) na mesma VPC, conversando só por IP privado e exposto à internet apenas por HTTPS.",
     nw_dec:"Decisões técnicas",nw_shot:"O portal no ar sobre a infraestrutura de 3 VMs.",
     nw_note:"Toda a infraestrutura sobe com um único script no AWS CloudShell, sem containers, e um segundo script remove tudo para parar a cobrança.",
@@ -84,72 +84,78 @@ const PROJECTS=[
    name:{en:"News Portal on AWS (3 VMs)",pt:"Portal de Notícias na AWS (3 VMs)"},
    desc:{en:"Networks final project: proxy, app and database on 3 EC2 VMs in one VPC, HTTPS only, chained Security Groups.",pt:"Projeto final de Redes: proxy, aplicação e banco em 3 VMs EC2 na mesma VPC, só HTTPS, Security Groups encadeados."},
    detail:{en:"",pt:""}},
-  {type:"Backend",accent:C.cyan,live:false,repo:"https://github.com/EmanuelBmoraes7/api-previsao-tempo",demo:null,
+  {type:"Backend",accent:C.cyan,live:false,dz:"weather",repo:"https://github.com/EmanuelBmoraes7/api-previsao-tempo",demo:null,
    stack:["FastAPI","pytest","Docker","GitHub Actions"],
    cat:{en:"Backend · API",pt:"Backend · API"},
    name:{en:"Weather Forecast API",pt:"API de Previsão do Tempo"},
-   desc:{en:"REST API with layered architecture, unit test suite and a CI pipeline running tests on every push.",pt:"API REST com arquitetura em camadas, suíte de testes unitários e pipeline de CI executando os testes a cada push."},
-   detail:{en:"A production-shaped weather forecast REST API built with FastAPI. Layered architecture, a unit-test suite with pytest, and a GitHub Actions pipeline that runs the tests on every push — the kind of backend that's actually maintainable.",pt:"API REST de previsão do tempo com cara de produção, feita em FastAPI. Arquitetura em camadas, suíte de testes com pytest e pipeline no GitHub Actions que roda os testes a cada push — o tipo de backend que dá pra manter de verdade."}},
-  {type:"AI",accent:C.purple,live:false,repo:"https://github.com/EmanuelBmoraes7/LLMlocal_com_chat_e_FastAPI",demo:null,
+   desc:{en:"REST API with PostgreSQL, unit, E2E and mutation tests, and a CI pipeline running on every push.",pt:"API REST com PostgreSQL, testes unitários, E2E e de mutação, e pipeline de CI a cada push."},
+   detail:{en:"A REST API that fetches the current weather in Palmas (TO) from Open-Meteo and stores each reading in PostgreSQL. Covered by unit, end-to-end and mutation tests, with a GitHub Actions pipeline that runs the suite on every push.",pt:"API REST que busca o clima atual de Palmas (TO) na Open-Meteo e guarda cada leitura no PostgreSQL. Tem testes unitários, end-to-end e de mutação, com um pipeline no GitHub Actions que roda a suíte a cada push."}},
+  {type:"AI",accent:C.purple,live:false,dz:"llm",repo:"https://github.com/EmanuelBmoraes7/LLMlocal_com_chat_e_FastAPI",demo:null,
    stack:["Python","FastAPI","Ollama","LLM"],
    cat:{en:"AI · LLM",pt:"IA · LLM"},
    name:{en:"Local LLM Chat",pt:"Chat com LLM Local"},
    desc:{en:"Chat app wired to a language model running locally via Ollama, with a layered backend.",pt:"App de chat integrado a um modelo de linguagem executado localmente via Ollama, com backend em camadas."},
    detail:{en:"A chat application connected to a large language model running fully locally through Ollama. Structured, layered FastAPI backend — a hands-on exploration of integrating LLMs into real applications without relying on external APIs.",pt:"Aplicação de chat conectada a um modelo de linguagem rodando 100% localmente via Ollama. Backend em FastAPI estruturado em camadas — uma exploração prática de como integrar LLMs em aplicações reais sem depender de APIs externas."}},
-  {type:"Game",accent:C.magenta,live:false,private:true,repo:null,demo:null,
+  {type:"Game",accent:C.magenta,live:false,dz:"game",private:true,repo:null,demo:null,
    stack:["Java","JGames2D","AWT/Swing","2D Game"],
    cat:{en:"Java · 2D Game (collab)",pt:"Java · Jogo 2D (colab)"},
    name:{en:"MakeMeDev",pt:"MakeMeDev"},
    desc:{en:"2D game that teaches programming, built in pure Java on the JGames2D engine. One of 2 contributors, 117+ commits.",pt:"Jogo 2D que ensina programação, feito em Java puro sobre o motor JGames2D. Um dos 2 contribuidores, 117+ commits."},
    detail:{en:"A 2D game designed to teach programming, built in pure Java (AWT/Swing) on top of the JGames2D engine. I'm one of two contributors on a repository with 117+ commits — working on scenes, game logic, level editing and the distributable jar build. Structured with a real game architecture (engine, images, sounds, tools). Private repo — code and full walkthrough available on request.",pt:"Um jogo 2D criado para ensinar programação, feito em Java puro (AWT/Swing) sobre o motor JGames2D. Sou um dos dois contribuidores em um repositório com mais de 117 commits — atuando em cenas, lógica de jogo, edição de fases e no build do jar distribuível. Estruturado com arquitetura real de jogo (motor, imagens, sons, ferramentas). Repositório privado — código e demonstração completa disponíveis mediante solicitação."}},
-  {type:"Backend",accent:C.pink,live:true,repo:"https://github.com/EmanuelBmoraes7/LandingPage-da-Fiat",demo:"https://autoviasitefinal.netlify.app/",
+  {type:"Backend",accent:C.pink,live:true,dz:"fiat",repo:"https://github.com/EmanuelBmoraes7/LandingPage-da-Fiat",demo:"https://autoviasitefinal.netlify.app/",
    stack:["FastAPI","Clean Arch","Behave","NLP"],
    cat:{en:"Full-stack · Chatbot",pt:"Full-stack · Chatbot"},
    name:{en:"Fiat Dealership + Chatbot",pt:"Concessionária Fiat + Chatbot"},
    desc:{en:"Published institutional landing page + a layered conversational backend with NLP built on the standard library only, and BDD integration tests.",pt:"Landing page institucional publicada + backend conversacional em camadas, com NLP feito só com a biblioteca padrão e testes de integração em BDD."},
    detail:{en:"A real dealership project: a published institutional landing page plus a conversational backend structured in clean architecture. The NLP intent layer was built using only Python's standard library, and the whole thing is covered by BDD integration tests with Behave.",pt:"Projeto de uma concessionária real: landing page institucional publicada mais um backend conversacional estruturado em Clean Architecture. A camada de NLP foi construída usando apenas a biblioteca padrão do Python, e tudo é coberto por testes de integração em BDD com Behave."}},
-  {type:"DSA",accent:C.magenta,live:false,repo:"https://github.com/EmanuelBmoraes7/Arvore-playoff-championsleague",demo:null,
+  {type:"DSA",accent:C.magenta,live:false,dz:"ucl",repo:"https://github.com/EmanuelBmoraes7/Arvore-playoff-championsleague",demo:null,
    stack:["Python","Binary Tree","DSA"],
    cat:{en:"Python · Binary Tree",pt:"Python · Árvore Binária"},
    name:{en:"Champions League Bracket",pt:"Mata-Mata da Champions League"},
    desc:{en:"Knockout bracket simulator modeled with a binary tree, walking through the ties to the champion.",pt:"Simulador de chaveamento eliminatório modelado com árvore binária, percorrendo os confrontos até o campeão."},
    detail:{en:"A knockout-stage simulator where each tie is a node in a binary tree. The tree models the full bracket and the simulation traverses the matchups until it crowns a champion — a tangible way to show tree construction and traversal.",pt:"Simulador de fase eliminatória onde cada confronto é um nó de uma árvore binária. A árvore modela o chaveamento completo e a simulação percorre os confrontos até coroar um campeão — uma forma tangível de mostrar construção e travessia de árvores."}},
-  {type:"DSA",accent:C.cyan,live:false,repo:"https://github.com/EmanuelBmoraes7/Lista-telefonica",demo:null,
+  {type:"DSA",accent:C.cyan,live:false,dz:"phone",repo:"https://github.com/EmanuelBmoraes7/Lista-telefonica",demo:null,
    stack:["Python","ArrayList","DSA"],
    cat:{en:"Python · Data Structures",pt:"Python · Estruturas de Dados"},
    name:{en:"Phone Book (ArrayList)",pt:"Lista Telefônica (ArrayList)"},
    desc:{en:"Interactive phone book built on a custom ArrayList implemented from scratch in Python.",pt:"Lista telefônica interativa construída sobre uma ArrayList própria, implementada do zero em Python."},
    detail:{en:"An interactive phone book where the underlying ArrayList was implemented from scratch in Python, with dynamic resizing. Add, search, list and remove contacts — a hands-on data structures exercise.",pt:"Lista telefônica interativa onde a ArrayList por baixo foi implementada do zero em Python, com redimensionamento dinâmico. Adicionar, buscar, listar e remover contatos — um exercício prático de estruturas de dados."}},
-  {type:"Backend",accent:C.purple,live:false,repo:"https://github.com/EmanuelBmoraes7/FastAPI",demo:null,
+  {type:"Backend",accent:C.purple,live:false,dz:"fastapi",repo:"https://github.com/EmanuelBmoraes7/FastAPI",demo:null,
    stack:["Python","FastAPI","REST"],
    cat:{en:"Backend · Python",pt:"Backend · Python"},
    name:{en:"FastAPI Studies",pt:"Estudos com FastAPI"},
    desc:{en:"Hands-on repository exploring FastAPI: routes, validation and REST API fundamentals in Python.",pt:"Repositório prático explorando FastAPI: rotas, validação e fundamentos de APIs REST em Python."},
    detail:{en:"A study and practice repository focused on FastAPI — building routes, handling request validation and structuring REST endpoints. The foundation behind the more complete backends in this portfolio.",pt:"Repositório de estudo e prática focado em FastAPI — construção de rotas, validação de requisições e estruturação de endpoints REST. A base por trás dos backends mais completos deste portfólio."}},
-  {type:"Web",accent:C.cyan,live:true,repo:"https://github.com/EmanuelBmoraes7/Projeto-Portal-de-noticias",demo:"https://emanuelbmoraes7.github.io/Projeto-Portal-de-noticias/",
+  {type:"Web",accent:C.cyan,live:true,dz:"news",repo:"https://github.com/EmanuelBmoraes7/Projeto-Portal-de-noticias",demo:"https://emanuelbmoraes7.github.io/Projeto-Portal-de-noticias/",
    stack:["HTML","CSS","JavaScript"],
    cat:{en:"Web · Front-end",pt:"Web · Front-end"},
    name:{en:"News Portal",pt:"Portal de Notícias"},
    desc:{en:"Responsive news portal with a modern layout, published and live.",pt:"Portal de notícias responsivo com layout moderno, publicado e no ar."},
    detail:{en:"A responsive news portal with organized headlines and a modern layout. Focus on semantic structure and responsiveness across screens.",pt:"Portal de notícias responsivo com manchetes organizadas e layout moderno. Foco em estrutura semântica e responsividade em várias telas."}},
-  {type:"Web",accent:C.magenta,live:true,repo:"https://github.com/EmanuelBmoraes7/Projeto-Travelgram",demo:"https://emanuelbmoraes7.github.io/Projeto-Travelgram/",
+  {type:"Web",accent:C.magenta,live:true,dz:"travel",repo:"https://github.com/EmanuelBmoraes7/Projeto-Travelgram",demo:"https://emanuelbmoraes7.github.io/Projeto-Travelgram/",
    stack:["HTML","CSS","JavaScript"],
    cat:{en:"Web · Front-end",pt:"Web · Front-end"},
    name:{en:"Travelgram",pt:"Travelgram"},
    desc:{en:"Social-style travel page with a visual feed, published and live.",pt:"Página de viagens estilo rede social com feed visual, publicada e no ar."},
    detail:{en:"A travel page inspired by social networks, with a photo feed and an attractive visual layout. A front-end and responsiveness practice project — published and live.",pt:"Página de viagens inspirada em redes sociais, com feed de fotos e layout visual atraente. Projeto de prática de front-end e responsividade — publicado e no ar."}},
-  {type:"Web",accent:C.lime,live:true,repo:"https://github.com/EmanuelBmoraes7/Projeto-Pagina-de-receita",demo:"https://emanuelbmoraes7.github.io/Projeto-Pagina-de-receita/",
+  {type:"Web",accent:C.lime,live:true,dz:"recipe",repo:"https://github.com/EmanuelBmoraes7/Projeto-Pagina-de-receita",demo:"https://emanuelbmoraes7.github.io/Projeto-Pagina-de-receita/",
    stack:["HTML","CSS","JavaScript"],
    cat:{en:"Web · Front-end",pt:"Web · Front-end"},
    name:{en:"Recipe Page",pt:"Página de Receita"},
    desc:{en:"Culinary recipe page with a clean, responsive layout, published and live.",pt:"Página de receita culinária com layout limpo e responsivo, publicada e no ar."},
    detail:{en:"A responsive recipe page with an organized presentation of ingredients and preparation steps. A clean front-end layout — published and live.",pt:"Página de receita responsiva com apresentação organizada de ingredientes e modo de preparo. Layout de front-end limpo — publicada e no ar."}},
-  {type:"Web",accent:C.pink,live:false,repo:"https://github.com/EmanuelBmoraes7/Formulario-de-matricula",demo:null,
+  {type:"Web",accent:C.pink,live:false,dz:"form",repo:"https://github.com/EmanuelBmoraes7/Formulario-de-matricula",demo:null,
    stack:["HTML","CSS"],
    cat:{en:"Web · Front-end",pt:"Web · Front-end"},
    name:{en:"Enrollment Form",pt:"Formulário de Matrícula"},
    desc:{en:"Enrollment form with organized fields, basic validation and a clean layout in HTML/CSS.",pt:"Formulário de matrícula com campos organizados, validação básica e layout limpo em HTML/CSS."},
-   detail:{en:"An enrollment form with well-organized fields, basic validation and a clean visual layout. A practice project on forms and usability in front-end.",pt:"Formulário de matrícula com campos bem organizados, validação básica e layout visual limpo. Projeto de prática de formulários e usabilidade em front-end."}}
+   detail:{en:"An enrollment form with well-organized fields, basic validation and a clean visual layout. A practice project on forms and usability in front-end.",pt:"Formulário de matrícula com campos bem organizados, validação básica e layout visual limpo. Projeto de prática de formulários e usabilidade em front-end."}},
+  {type:"Other",accent:C.purple,live:false,dz:"poo",repo:"https://github.com/EmanuelBmoraes7/poo-strategy-futebol",demo:null,
+   stack:["Python","OOP","Strategy","ABC"],
+   cat:{en:"Python · Design Patterns",pt:"Python · Design Patterns"},
+   name:{en:"Football Simulator (Strategy)",pt:"Simulador de Futebol (Strategy)"},
+   desc:{en:"Match simulator where the coach swaps tactics mid-game, built with OOP and the Strategy pattern.",pt:"Simulador de partida em que o técnico troca a tática durante o jogo, feito com POO e o padrão Strategy."},
+   detail:{en:"A Botafogo vs Grêmio match simulator built to practice object-oriented programming. Tactics are interchangeable Strategy classes, so the coach can switch from defensive to counter-attack in the middle of the game without a single conditional.",pt:"Simulador de Botafogo x Grêmio feito para praticar orientação a objetos. As táticas são classes Strategy intercambiáveis, então o técnico troca de defensiva para contra-ataque no meio do jogo sem nenhum condicional."}},
 ];
 
 /* ---- Repositórios automáticos ------------------------------------------------
@@ -370,6 +376,122 @@ const NET_DECISIONS=[
 ];
 const NET_STACK=["AWS EC2","VPC","Security Groups","Elastic IP","Ubuntu Server 26.04","Nginx","Let's Encrypt","PostgreSQL","Flask","Gunicorn","systemd","Bash / AWS CLI"];
 
+/* ============ DOSSIÊS (conteúdo ampliado de cada card) ============ */
+const B=(en,pt)=>({en,pt});
+const DOSSIERS={
+  weather:{
+    flow:[["Client","Swagger /docs"],["FastAPI","main.py"],["Open-Meteo","Palmas · TO"],["PostgreSQL","Docker"]],
+    feats:[
+      [B("Two endpoints","Dois endpoints"),B("POST /api/previsao fetches current temperature and wind for Palmas and saves it; GET /api/previsoes lists everything stored.","POST /api/previsao busca temperatura e vento atuais de Palmas e salva; GET /api/previsoes lista tudo o que foi guardado.")],
+      [B("Three kinds of tests","Três tipos de teste"),B("Unit test with mocks (no database or internet), an end-to-end test against the real database and a mutation test run with mutmut.","Teste unitário com mock (sem banco nem internet), teste end-to-end com o banco de verdade e teste de mutação com mutmut.")],
+      [B("CI on every push","CI a cada push"),B("GitHub Actions runs the whole suite on Linux with a temporary PostgreSQL service on every push and pull request to main.","O GitHub Actions roda toda a suíte em Linux, com um PostgreSQL temporário, a cada push e pull request na main.")],
+      [B("Persistent data","Dados persistentes"),B("PostgreSQL runs in Docker Compose, so forecasts survive server restarts.","O PostgreSQL roda no Docker Compose, então as previsões continuam salvas depois de reiniciar o servidor.")]],
+    run:"docker compose up -d\npip install -r requirements.txt\nuvicorn main:app --reload   # http://127.0.0.1:8000/docs\npython -m pytest -v"},
+  llm:{
+    flow:[["Streamlit","chat UI · :8501"],["FastAPI","POST /generate · :8000"],["Prompt","Python expert"],["Ollama","phi3:mini · :11434"]],
+    feats:[
+      [B("Fully local","100% local"),B("The model runs on the machine through Ollama: no external API, no key and no data leaving the computer.","O modelo roda na máquina pelo Ollama: sem API externa, sem chave e sem dados saindo do computador.")],
+      [B("Orchestrator in the middle","Orquestrador no meio"),B("The FastAPI service wraps the user's message in a Python-expert prompt before sending it to the model.","O serviço FastAPI envolve a mensagem do usuário num prompt de especialista em Python antes de mandar para o modelo.")],
+      [B("Separated layers","Camadas separadas"),B("Drivers talk to Ollama, routes expose the API and the Streamlit view only handles the chat, each in its own folder.","Os drivers falam com o Ollama, as rotas expõem a API e a view em Streamlit só cuida do chat, cada um na sua pasta.")],
+      [B("Async client","Cliente assíncrono"),B("The Ollama client is async, and errors come back as a JSON 500 instead of crashing the server.","O cliente do Ollama é assíncrono, e os erros voltam como JSON 500 em vez de derrubar o servidor.")]],
+    run:"ollama pull phi3:mini\ncd fastApi_orquestrator && pip install -r requirements.txt && python run.py\ncd Projmod3 && pip install -r requirements.txt && streamlit run main.py"},
+  game:{
+    flow:[["Júnior","1/4"],["Pleno","2/4"],["Sênior","3/4"],["Especialista","4/4"]],
+    feats:[
+      [B("Career as levels","Carreira em fases"),B("Four maps mirror IT career levels. Missions give points that unlock the next map, each bigger and harder.","Quatro mapas espelham os níveis da carreira em TI. As missões dão pontos que liberam o próximo mapa, cada um maior e mais difícil.")],
+      [B("Isometric 2D in pure Java","2D isométrico em Java puro"),B("Built on AWT/Swing with the JGames2D engine, organized as engine, images, sounds and tools.","Feito em AWT/Swing com a engine JGames2D, organizado em engine, imagens, sons e ferramentas.")],
+      [B("Procedural maps","Mapas procedurais"),B("A map generator builds the cities, and I worked on map navigation logic and on reshaping the Júnior city.","Um gerador monta as cidades, e trabalhei na lógica de navegação do mapa e na remodelagem da cidade Júnior.")],
+      [B("Shown to students","Apresentado a estudantes"),B("Presented at UniCatólica's Universo Católica event to high school students, representing the Software Engineering course.","Apresentado no Universo Católica, da UniCatólica, para alunos do ensino médio, representando o curso de Engenharia de Software.")]],
+    run:null},
+  fiat:{
+    flow:[["Hero","models"],["Services","data-driven"],["Quiz","which Fiat?"],["Chatbot","FAQ"],["Form","test drive lead"]],
+    feats:[
+      [B("Zero dependencies","Zero dependências"),B("Semantic HTML, modular CSS and vanilla JavaScript: no framework and no build step.","HTML semântico, CSS modular e JavaScript puro: sem framework e sem etapa de build.")],
+      [B("Design tokens","Design tokens"),B("Colors, fonts, spacing and motion live in variables.css, and the type scale is fluid with clamp().","Cores, fontes, espaços e animações ficam no variables.css, e a tipografia é fluida com clamp().")],
+      [B("Content as data","Conteúdo como dados"),B("Models and services come from models-data.js and services-data.js, so editing the catalog doesn't touch the HTML.","Modelos e serviços vêm de models-data.js e services-data.js, então mudar o catálogo não mexe no HTML.")],
+      [B("SEO and performance","SEO e performance"),B("Schema.org JSON-LD, Open Graph, sitemap and robots.txt, with reveals via IntersectionObserver instead of scroll listeners.","Schema.org em JSON-LD, Open Graph, sitemap e robots.txt, com animações por IntersectionObserver em vez de eventos de scroll.")]],
+    run:null},
+  ucl:{
+    flow:[["16 teams","leaves"],["Round of 16","8 nodes"],["Quarters","4 nodes"],["Semis","2 nodes"],["Final","root"]],
+    feats:[
+      [B("Each match is a node","Cada jogo é um nó"),B("The two opponents are the left and right children, and the winner moves up the tree.","Os dois adversários são os filhos esquerdo e direito, e o vencedor sobe na árvore.")],
+      [B("Built bottom-up","Montada de baixo para cima"),B("Leaves (teams) are created first, phase by phase, and the final is the last node, the root.","As folhas (times) nascem primeiro, fase a fase, e a final é o último nó, a raiz.")],
+      [B("Overall with upsets","Overall com zebra"),B("Team strength (0–100) raises the goal ceiling, but the score is drawn, so upsets can happen.","A força do time (0–100) aumenta o teto de gols, mas o placar é sorteado, então pode dar zebra.")],
+      [B("Validated bracket","Chave validada"),B("Teams can be added or removed by name, and the count must be a power of 2 or the bracket won't close.","Dá para adicionar e remover times pelo nome, e a quantidade precisa ser potência de 2, senão a chave não fecha.")]],
+    run:"python main.py   # Python 3, no external libraries"},
+  phone:{
+    flow:[["Menu","CLI"],["ListaTelefonica","rules"],["ArrayList","from scratch"],["Contato","name + phone"]],
+    feats:[
+      [B("ArrayList from scratch","ArrayList do zero"),B("A dynamic array that doubles its capacity when full, with add, insertAt, get, remove, removeAt and removeAll.","Um array dinâmico que dobra de capacidade quando enche, com add, insertAt, get, remove, removeAt e removeAll.")],
+      [B("Partial search","Busca parcial"),B("Searching by name ignores case and matches part of the name.","A busca por nome ignora maiúsculas e minúsculas e encontra parte do nome.")],
+      [B("Safe removal","Remoção segura"),B("When more than one contact matches, the program asks which one to remove.","Quando mais de um contato bate com o nome, o programa pergunta qual remover.")]],
+    run:"python lista_telefonica.py   # Python 3.8+, no dependencies"},
+  fastapi:{
+    flow:[["Route","POST /users"],["View","request/response"],["Controller","business rules"],["Repository","SQLAlchemy async"],["SQLite","users"]],
+    feats:[
+      [B("Layered architecture","Arquitetura em camadas"),B("Views, controllers, repositories, validators and errors in separate folders, wired by composers (dependency injection).","Views, controllers, repositories, validators e errors em pastas separadas, ligados por composers (injeção de dependência).")],
+      [B("Two-step validation","Validação em duas etapas"),B("Pydantic checks the input shape, and the controller checks the rules: valid UF and age between 1 and 120.","O Pydantic confere o formato da entrada, e o controller confere as regras: UF válida e idade entre 1 e 120.")],
+      [B("Async all the way","Assíncrono de ponta a ponta"),B("SQLAlchemy 2 with aiosqlite, and tests with pytest-asyncio.","SQLAlchemy 2 com aiosqlite, e testes com pytest-asyncio.")],
+      [B("Custom errors","Erros personalizados"),B("Business errors become HTTP 400 responses through HttpBadRequestError.","Erros de negócio viram respostas HTTP 400 pelo HttpBadRequestError.")]],
+    run:"pip install -r requirements.txt\nsqlite3 schema.db < init/schema.sql\npython run.py   # http://127.0.0.1:3001/docs\npytest"},
+  news:{
+    flow:[["Header","logo · menu · search"],["Featured","headline grid"],["Weekly","most read"],["AI","section"],["More","news"]],
+    feats:[
+      [B("Semantic HTML","HTML semântico"),B("Each block of the portal is its own section, with clear headings for readers and search engines.","Cada bloco do portal é uma seção própria, com títulos claros para leitores e buscadores.")],
+      [B("CSS by responsibility","CSS por responsabilidade"),B("global, header, sections and utility files, imported by a single index.css.","Arquivos global, header, sections e utility, importados por um único index.css.")],
+      [B("Grid layouts","Layouts em grid"),B("The featured area combines a main headline with smaller stories in a responsive grid.","A área de destaque combina a manchete principal com notícias menores num grid responsivo.")]],
+    run:null},
+  travel:{
+    flow:[["Header","search · nav"],["Profile","photo · bio"],["Gallery","12 photos"],["Footer",""]],
+    feats:[
+      [B("Social-network layout","Layout de rede social"),B("Profile with photo and bio over a photo grid, inspired by photo-sharing apps.","Perfil com foto e bio sobre uma grade de fotos, inspirado em apps de compartilhamento de imagens.")],
+      [B("Modular CSS","CSS modular"),B("One file per region of the page (header, nav, main, footer) plus global styles.","Um arquivo por região da página (header, nav, main, footer), mais os estilos globais.")],
+      [B("Published","Publicado"),B("Final front-end project, live on the web.","Projeto final de front-end, publicado na web.")]],
+    run:null},
+  recipe:{
+    flow:[["About","cupcake"],["Ingredients","list"],["Preparation","steps"]],
+    feats:[
+      [B("Semantic structure","Estrutura semântica"),B("Presentation, ingredients and preparation are separate sections with lists for the content.","Apresentação, ingredientes e modo de preparo são seções separadas, com listas para o conteúdo.")],
+      [B("Typography","Tipografia"),B("Google Fonts (Alice) for a cozy recipe-book look.","Google Fonts (Alice) para um visual de livro de receitas.")],
+      [B("Published","Publicado"),B("A clean, lightweight page, live on the web.","Uma página limpa e leve, publicada na web.")]],
+    run:null},
+  form:{
+    flow:[["Child","name · birth · health"],["Document","birth certificate upload"],["Address","CEP · street · city"]],
+    feats:[
+      [B("Custom fields","Campos personalizados"),B("Inputs, radios and selects restyled with CSS, including a drop area for the document upload.","Inputs, radios e selects reestilizados com CSS, incluindo uma área de upload para o documento.")],
+      [B("Organized CSS","CSS organizado"),B("global, layout, forms and a fields/ folder, all imported by index.css.","global, layout, forms e uma pasta fields/, todos importados pelo index.css.")],
+      [B("Accessible labels","Labels acessíveis"),B("Every field has a label linked to its input, which also enlarges the click area.","Cada campo tem um label ligado ao input, o que também aumenta a área de clique.")]],
+    run:null},
+  poo:{
+    flow:[["Time","Context"],["Estrategia","ABC"],["Ofensiva","concrete"],["Defensiva","concrete"],["ContraAtaque","concrete"]],
+    feats:[
+      [B("Strategy pattern","Padrão Strategy"),B("Each tactic is a class with its own chance_de_gol(); the team delegates to the current tactic.","Cada tática é uma classe com seu próprio chance_de_gol(); o time delega o cálculo para a tática atual.")],
+      [B("Swap without if","Troca sem if"),B("The coach changes tactics mid-match with mudar_estrategia(), with no conditionals.","O técnico troca a tática no meio do jogo com mudar_estrategia(), sem nenhum if.")],
+      [B("The four pillars","Os quatro pilares"),B("Abstraction (ABC), inheritance, polymorphism and encapsulation (private goals read via @property).","Abstração (ABC), herança, polimorfismo e encapsulamento (gols privados lidos por @property).")]],
+    run:"python futebol.py   # standard library only"}
+};
+function renderDossier(p,dz){
+  const flow=dz.flow.map(([a,b],i)=>`${i?'<span class="dz-arrow">→</span>':""}<div class="dz-node"><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:""}</div>`).join("");
+  const feats=dz.feats.map(([h,d])=>`<div class="net-dec" style="border-left-color:${p.accent}"><h4>${esc(L(h))}</h4><p>${esc(L(d))}</p></div>`).join("");
+  return `
+    <div class="net-head"><div><div class="net-cat" style="color:${p.accent}">${esc(L(p.cat))}</div><h2 class="orb net-h">${esc(L(p.name))}</h2></div>
+      <button class="sfx net-close" style="border-color:${p.accent};color:${p.accent}" onclick="document.getElementById('modal').style.display='none'" aria-label="Close">✕</button></div>
+    <p class="lead" style="max-width:none">${esc(L(p.detail))}</p>
+    <h3 class="net-sub">${t("dz_flow")}</h3>
+    <div class="dz-flow" style="--accent:${p.accent}">${flow}</div>
+    <h3 class="net-sub">${t("dz_feats")}</h3>
+    <div class="net-grid${dz.feats.length===4?" two":""}">${feats}</div>
+    ${dz.run?`<h3 class="net-sub">${t("dz_run")}</h3><pre class="dz-run"><code>${esc(dz.run)}</code></pre>`:""}
+    <div class="dz-foot">
+      <div class="chips">${(p.stack||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
+      <div class="net-actions">
+        ${p.demo?`<a class="btn btn-fill sfx" href="${p.demo}" target="_blank" rel="noreferrer">${t("view_live")}</a>`:""}
+        ${p.repo?`<a class="btn btn-ghost sfx" href="${p.repo}" target="_blank" rel="noreferrer">${t("view_repo")}</a>`
+          :`<span class="dz-private">🔒 ${t("private_repo")}</span>`}
+      </div>
+    </div>`;
+}
+
 /* ============ MODAL ============ */
 function openModal(p){
   if(p.net){
@@ -378,6 +500,12 @@ function openModal(p){
     box.innerHTML="";box.appendChild(document.getElementById("net-dossier").content.cloneNode(true));
     box.querySelectorAll("[data-i18n]").forEach(el=>el.innerHTML=t(el.getAttribute("data-i18n")));
     renderNetworks();box.scrollTop=0;
+    document.getElementById("modal").style.display="flex";return;
+  }
+  if(p.dz&&DOSSIERS[p.dz]){
+    const box=document.getElementById("modal-box");box.classList.add("wide");
+    box.style.borderColor=p.accent;box.style.boxShadow=`0 0 50px ${p.accent}44`;
+    box.innerHTML=renderDossier(p,DOSSIERS[p.dz]);box.scrollTop=0;
     document.getElementById("modal").style.display="flex";return;
   }
   document.getElementById("modal-box").classList.remove("wide");
