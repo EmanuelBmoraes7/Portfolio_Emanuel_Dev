@@ -22,7 +22,7 @@ const esc=s=>(s||"").replace(/[<>&]/g,m=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[m]
 const I18N={
   en:{
     enter:"⛧ ENTER THE GRID ⛧",status:"SYSTEM ONLINE · PALMAS_TO // BR",
-    nav_home:"HOME",nav_about:"ABOUT",nav_projects:"PROJECTS",nav_net:"NETWORKS",nav_journey:"JOURNEY",nav_certs:"CERTS",nav_contact:"CONTACT",
+    nav_home:"HOME",nav_about:"ABOUT",nav_projects:"PROJECTS",nav_journey:"JOURNEY",nav_certs:"CERTS",nav_contact:"CONTACT",
     cta_projects:"View Projects",cta_cv:"⬇ Download CV",cta_contact:"Contact",
     m_projects:"PROJECTS",m_certs:"CERTIFICATIONS",m_grad:"GRADUATION",
     ab_eyebrow:"01 · About",ab_title:'Complex problems into <span class="a">clean</span>, <span class="b">tested</span> code.',
@@ -30,12 +30,12 @@ const I18N={
     ab_p2:"I work with <b>PostgreSQL, Docker and automated tests (BDD/TDD)</b> integrated into CI/CD, plus applied data structures — binary trees, simulations and recommendation systems. I turn complex problems into <b>readable, tested and maintainable code</b>.",
     pr_eyebrow:"02 · Mission archive",pr_title:'Featured <span class="a">projects</span>.',
     pr_lead:"REST APIs, data automation and applied data structures. Click any card for the full dossier.",
-    jr_eyebrow:"04 · Journey",jr_title:'Experience & <span class="b">Education</span>.',
-    ce_eyebrow:"05 · Credentials",ce_title:"Certifications.",
-    co_eyebrow:"06 · Transmission",co_title:'Let\'s <span class="a">connect</span>.',
+    jr_eyebrow:"03 · Journey",jr_title:'Experience & <span class="b">Education</span>.',
+    ce_eyebrow:"04 · Credentials",ce_title:"Certifications.",
+    co_eyebrow:"05 · Transmission",co_title:'Let\'s <span class="a">connect</span>.',
     co_lead:"Open to internships, projects and collaborations. Send a message straight to my WhatsApp.",
     co_send:"Send via WhatsApp →",ph_name:"Your name",ph_msg:"Your message...",
-    nw_eyebrow:"03 · Networks",nw_title:'Cloud <span class="a">networking</span> on AWS.',
+    nw_cat:"Networks · AWS Cloud",nw_title:"Cloud networking on AWS",
     nw_lead:"Final project for the Networks course: a news portal on three EC2 machines (database, reverse proxy and application) in the same VPC, talking only over private IPs and exposed to the internet through HTTPS alone.",
     nw_dec:"Technical decisions",nw_shot:"The portal live on the 3-VM infrastructure.",
     nw_note:"The whole infrastructure is provisioned by a single script in AWS CloudShell, with no containers, and a second script removes everything to stop billing.",
@@ -47,7 +47,7 @@ const I18N={
   },
   pt:{
     enter:"⛧ ENTRAR NA GRID ⛧",status:"SISTEMA ONLINE · PALMAS_TO // BR",
-    nav_home:"INÍCIO",nav_about:"SOBRE",nav_projects:"PROJETOS",nav_net:"REDES",nav_journey:"TRAJETÓRIA",nav_certs:"CERTIFICAÇÕES",nav_contact:"CONTATO",
+    nav_home:"INÍCIO",nav_about:"SOBRE",nav_projects:"PROJETOS",nav_journey:"TRAJETÓRIA",nav_certs:"CERTIFICAÇÕES",nav_contact:"CONTATO",
     cta_projects:"Ver Projetos",cta_cv:"⬇ Baixar CV",cta_contact:"Contato",
     m_projects:"PROJETOS",m_certs:"CERTIFICAÇÕES",m_grad:"FORMATURA",
     ab_eyebrow:"01 · Sobre",ab_title:'Problemas complexos em código <span class="a">limpo</span> e <span class="b">testado</span>.',
@@ -55,12 +55,12 @@ const I18N={
     ab_p2:"Trabalho com <b>PostgreSQL, Docker e testes automatizados (BDD/TDD)</b> integrados a CI/CD, além de estruturas de dados aplicadas — árvores binárias, simulações e sistemas de recomendação. Transformo problemas complexos em <b>código legível, testado e fácil de manter</b>.",
     pr_eyebrow:"02 · Arquivo de missões",pr_title:'Projetos em <span class="a">destaque</span>.',
     pr_lead:"APIs REST, automação de dados e estruturas de dados aplicadas. Clique num card para o dossiê completo.",
-    jr_eyebrow:"04 · Trajetória",jr_title:'Experiência & <span class="b">Educação</span>.',
-    ce_eyebrow:"05 · Credenciais",ce_title:"Certificações.",
-    co_eyebrow:"06 · Transmissão",co_title:'Vamos <span class="a">conectar</span>.',
+    jr_eyebrow:"03 · Trajetória",jr_title:'Experiência & <span class="b">Educação</span>.',
+    ce_eyebrow:"04 · Credenciais",ce_title:"Certificações.",
+    co_eyebrow:"05 · Transmissão",co_title:'Vamos <span class="a">conectar</span>.',
     co_lead:"Aberto a estágios, projetos e colaborações. Envie uma mensagem direto pro meu WhatsApp.",
     co_send:"Enviar via WhatsApp →",ph_name:"Seu nome",ph_msg:"Sua mensagem...",
-    nw_eyebrow:"03 · Redes",nw_title:'<span class="a">Redes</span> em nuvem na AWS.',
+    nw_cat:"Redes · Nuvem AWS",nw_title:"Redes em nuvem na AWS",
     nw_lead:"Projeto final da disciplina de Redes: um portal de notícias em três máquinas EC2 (banco de dados, proxy reverso e aplicação) na mesma VPC, conversando só por IP privado e exposto à internet apenas por HTTPS.",
     nw_dec:"Decisões técnicas",nw_shot:"O portal no ar sobre a infraestrutura de 3 VMs.",
     nw_note:"Toda a infraestrutura sobe com um único script no AWS CloudShell, sem containers, e um segundo script remove tudo para parar a cobrança.",
@@ -78,6 +78,12 @@ function t(k){return (I18N[LANG][k]!==undefined?I18N[LANG][k]:I18N.en[k])||k;}
 const SKILLS=["Python","FastAPI","PostgreSQL","Docker","AWS","REST APIs","Pydantic","JWT","Clean Architecture","pytest / BDD","Playwright","Git & CI/CD","React","TypeScript"];
 
 const PROJECTS=[
+  {type:"Cloud",accent:C.lime,live:false,net:true,repo:"https://github.com/EmanuelBmoraes7/projeto-redes-aws",demo:null,
+   stack:["AWS EC2","VPC","Nginx + TLS","PostgreSQL"],
+   cat:{en:"Networks · AWS Cloud",pt:"Redes · Nuvem AWS"},
+   name:{en:"News Portal on AWS (3 VMs)",pt:"Portal de Notícias na AWS (3 VMs)"},
+   desc:{en:"Networks final project: proxy, app and database on 3 EC2 VMs in one VPC, HTTPS only, chained Security Groups.",pt:"Projeto final de Redes: proxy, aplicação e banco em 3 VMs EC2 na mesma VPC, só HTTPS, Security Groups encadeados."},
+   detail:{en:"",pt:""}},
   {type:"Backend",accent:C.cyan,live:false,repo:"https://github.com/EmanuelBmoraes7/api-previsao-tempo",demo:null,
    stack:["FastAPI","pytest","Docker","GitHub Actions"],
    cat:{en:"Backend · API",pt:"Backend · API"},
@@ -306,7 +312,7 @@ function renderAboutSide(){
 }
 function renderFilters(){
   const types=["__all",...new Set(PROJECTS.map(p=>p.type))];
-  const labels={"__all":t("filt_all"),Backend:"Backend",AI:"AI",DSA:"DSA",Web:"Web",Game:"Game",Other:LANG==="pt"?"Outros":"Other"};
+  const labels={"__all":t("filt_all"),Backend:"Backend",AI:"AI",DSA:"DSA",Web:"Web",Game:"Game",Cloud:LANG==="pt"?"Redes":"Cloud",Other:LANG==="pt"?"Outros":"Other"};
   document.getElementById("filters").innerHTML=types.map((c,i)=>`<button data-c="${c}" class="sfx ${(window.__f||"__all")===c?"on":""}">${labels[c]||c}</button>`).join("");
   document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{window.__f=b.dataset.c;
     document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));paint(b.dataset.c);});
@@ -366,6 +372,15 @@ const NET_STACK=["AWS EC2","VPC","Security Groups","Elastic IP","Ubuntu Server 2
 
 /* ============ MODAL ============ */
 function openModal(p){
+  if(p.net){
+    const box=document.getElementById("modal-box");box.classList.add("wide");
+    box.style.borderColor=p.accent;box.style.boxShadow=`0 0 50px ${p.accent}44`;
+    box.innerHTML="";box.appendChild(document.getElementById("net-dossier").content.cloneNode(true));
+    box.querySelectorAll("[data-i18n]").forEach(el=>el.innerHTML=t(el.getAttribute("data-i18n")));
+    renderNetworks();box.scrollTop=0;
+    document.getElementById("modal").style.display="flex";return;
+  }
+  document.getElementById("modal-box").classList.remove("wide");
   const box=document.getElementById("modal-box");box.style.borderColor=p.accent;box.style.boxShadow=`0 0 50px ${p.accent}44`;
   box.innerHTML=`
     <div style="display:flex;justify-content:space-between;align-items:start;border-bottom:1px solid ${p.accent}33;padding-bottom:14px">

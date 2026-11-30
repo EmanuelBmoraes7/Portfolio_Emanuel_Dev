@@ -214,7 +214,12 @@ footer .neon{color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
 .reveal.in{opacity:1;transform:none}
 .hidden{display:none!important}
 /* ===== Redes (projeto AWS) ===== */
-.net-diagram{margin-top:34px;border:1px solid var(--line);border-radius:10px;background:rgba(13,13,22,.6);padding:18px;overflow-x:auto}
+#modal .box.wide{max-width:1080px}
+.net-head{display:flex;justify-content:space-between;align-items:start;gap:16px;border-bottom:1px solid rgba(34,211,238,.2);padding-bottom:14px;margin-bottom:16px}
+.net-cat{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
+.net-h{font-size:1.5rem;margin:8px 0 0;font-weight:500}
+.net-close{background:none;border:1px solid var(--lime);color:var(--lime);width:34px;height:34px;border-radius:6px;cursor:pointer;flex:none}
+.net-diagram{margin-top:24px;border:1px solid var(--line);border-radius:10px;background:rgba(13,13,22,.6);padding:18px;overflow-x:auto}
 .net-svg{display:block;width:100%;min-width:720px;height:auto}
 .net-svg .vpc{fill:rgba(56,189,248,.03);stroke:var(--cyan);stroke-width:1.2;stroke-dasharray:6 5}
 .net-svg .vpc-t{fill:var(--cyan);font-size:12px;letter-spacing:.08em}

@@ -41,10 +41,9 @@
   <a href="#hero"><span class="n">00</span> <span data-i18n="nav_home">HOME</span></a>
   <a href="#about"><span class="n">01</span> <span data-i18n="nav_about">ABOUT</span></a>
   <a href="#projects"><span class="n">02</span> <span data-i18n="nav_projects">PROJECTS</span></a>
-  <a href="#networks"><span class="n">03</span> <span data-i18n="nav_net">NETWORKS</span></a>
-  <a href="#journey"><span class="n">04</span> <span data-i18n="nav_journey">JOURNEY</span></a>
-  <a href="#certs"><span class="n">05</span> <span data-i18n="nav_certs">CERTS</span></a>
-  <a href="#contact"><span class="n">06</span> <span data-i18n="nav_contact">CONTACT</span></a>
+  <a href="#journey"><span class="n">03</span> <span data-i18n="nav_journey">JOURNEY</span></a>
+  <a href="#certs"><span class="n">04</span> <span data-i18n="nav_certs">CERTS</span></a>
+  <a href="#contact"><span class="n">05</span> <span data-i18n="nav_contact">CONTACT</span></a>
 </nav>
 
 <main>
@@ -101,9 +100,53 @@
     <div class="projects" id="projects-grid"></div>
   </div></section>
 
-  <section id="networks" class="sec"><div class="wrap reveal">
-    <div class="eyebrow" data-i18n="nw_eyebrow">03 · Networks</div>
-    <h2 class="title" data-i18n="nw_title">Cloud <span class="a">networking</span> on AWS.</h2>
+  <section id="journey" class="sec"><div class="wrap reveal">
+    <div class="eyebrow" data-i18n="jr_eyebrow">03 · Journey</div>
+    <h2 class="title" data-i18n="jr_title">Experience & <span class="b">Education</span>.</h2>
+    <div class="timeline" id="timeline" style="margin-top:44px"></div>
+  </div></section>
+
+  <section id="certs" class="sec"><div class="wrap reveal">
+    <div class="eyebrow" data-i18n="ce_eyebrow">04 · Credentials</div>
+    <h2 class="title" data-i18n="ce_title">Certifications.</h2>
+    <div class="certs" id="certs-grid" style="margin-top:40px"></div>
+  </div></section>
+
+  <section id="contact" class="sec"><div class="wrap reveal">
+    <div class="eyebrow" data-i18n="co_eyebrow">05 · Transmission</div>
+    <h2 class="title" data-i18n="co_title">Let's <span class="a">connect</span>.</h2>
+    <div class="contact-grid" style="margin-top:40px">
+      <div>
+        <p class="lead" style="margin-bottom:20px" data-i18n="co_lead">Open to internships, projects and collaborations. Send a message straight to my WhatsApp.</p>
+        <input class="field sfx" id="f-nome" data-i18n-ph="ph_name" placeholder="Your name" />
+        <textarea class="field sfx" id="f-msg" rows="4" data-i18n-ph="ph_msg" placeholder="Your message..."></textarea>
+        <button class="btn btn-fill sfx" id="send" style="width:100%;justify-content:center" data-i18n="co_send">Send via WhatsApp →</button>
+      </div>
+      <div class="social">
+        <a href="https://wa.me/5563999570506" target="_blank" rel="noreferrer" class="sfx"><span class="k">&gt; WHATSAPP</span><span class="v">(63) 99957-0506 ↗</span></a>
+        <a href="mailto:emanuelborgesmoraes@gmail.com" class="sfx"><span class="k">&gt; EMAIL</span><span class="v">emanuelborgesmoraes@gmail.com ↗</span></a>
+        <a href="https://github.com/EmanuelBmoraes7" target="_blank" rel="noreferrer" class="sfx"><span class="k">&gt; GITHUB</span><span class="v">EmanuelBmoraes7 ↗</span></a>
+        <a href="https://www.linkedin.com/in/emanuel-borges-moraes-4a30301a0/" target="_blank" rel="noreferrer" class="sfx"><span class="k">&gt; LINKEDIN</span><span class="v">Emanuel Borges Moraes ↗</span></a>
+      </div>
+    </div>
+  </div></section>
+
+  <footer><div class="wrap foot-in">
+    <div class="foot-sig"><span data-i18n="foot_by">Desenvolvido por</span> <span class="name">Emanuel Borges Moraes</span> <span class="heart">◆</span></div>
+    <div class="foot-links">
+      <a href="https://github.com/EmanuelBmoraes7" target="_blank" rel="noreferrer" class="sfx">GitHub</a>
+      <a href="https://www.linkedin.com/in/emanuel-borges-moraes-4a30301a0/" target="_blank" rel="noreferrer" class="sfx">LinkedIn</a>
+      <a href="https://wa.me/5563999570506" target="_blank" rel="noreferrer" class="sfx">WhatsApp</a>
+      <a href="mailto:emanuelborgesmoraes@gmail.com" class="sfx">E-mail</a>
+    </div>
+    <div class="c">© 2026 · Palmas — Tocantins, BR · <span class="neon">Powered by Neon Code</span></div>
+  </div></footer>
+</main>
+
+<div id="modal"><div class="box" id="modal-box"></div></div>
+
+<template id="net-dossier">
+        <div class="net-head"><div><div class="net-cat" data-i18n="nw_cat">Networks · AWS Cloud</div><h2 class="orb net-h" data-i18n="nw_title">Cloud networking on AWS</h2></div><button class="sfx net-close" onclick="document.getElementById('modal').style.display='none'" aria-label="Close">✕</button></div>
     <p class="lead" data-i18n="nw_lead"></p>
     <div class="net-diagram" role="img" aria-label="Network architecture diagram: Internet, Internet Gateway, then inside the VPC the Nginx proxy, the Flask application and the PostgreSQL database">
       <svg class="net-svg" viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace">
@@ -136,52 +179,7 @@
         </div>
       </div>
     </div>
-  </div></section>
-
-  <section id="journey" class="sec"><div class="wrap reveal">
-    <div class="eyebrow" data-i18n="jr_eyebrow">04 · Journey</div>
-    <h2 class="title" data-i18n="jr_title">Experience & <span class="b">Education</span>.</h2>
-    <div class="timeline" id="timeline" style="margin-top:44px"></div>
-  </div></section>
-
-  <section id="certs" class="sec"><div class="wrap reveal">
-    <div class="eyebrow" data-i18n="ce_eyebrow">05 · Credentials</div>
-    <h2 class="title" data-i18n="ce_title">Certifications.</h2>
-    <div class="certs" id="certs-grid" style="margin-top:40px"></div>
-  </div></section>
-
-  <section id="contact" class="sec"><div class="wrap reveal">
-    <div class="eyebrow" data-i18n="co_eyebrow">06 · Transmission</div>
-    <h2 class="title" data-i18n="co_title">Let's <span class="a">connect</span>.</h2>
-    <div class="contact-grid" style="margin-top:40px">
-      <div>
-        <p class="lead" style="margin-bottom:20px" data-i18n="co_lead">Open to internships, projects and collaborations. Send a message straight to my WhatsApp.</p>
-        <input class="field sfx" id="f-nome" data-i18n-ph="ph_name" placeholder="Your name" />
-        <textarea class="field sfx" id="f-msg" rows="4" data-i18n-ph="ph_msg" placeholder="Your message..."></textarea>
-        <button class="btn btn-fill sfx" id="send" style="width:100%;justify-content:center" data-i18n="co_send">Send via WhatsApp →</button>
-      </div>
-      <div class="social">
-        <a href="https://wa.me/5563999570506" target="_blank" rel="noreferrer" class="sfx"><span class="k">&gt; WHATSAPP</span><span class="v">(63) 99957-0506 ↗</span></a>
-        <a href="mailto:emanuelborgesmoraes@gmail.com" class="sfx"><span class="k">&gt; EMAIL</span><span class="v">emanuelborgesmoraes@gmail.com ↗</span></a>
-        <a href="https://github.com/EmanuelBmoraes7" target="_blank" rel="noreferrer" class="sfx"><span class="k">&gt; GITHUB</span><span class="v">EmanuelBmoraes7 ↗</span></a>
-        <a href="https://www.linkedin.com/in/emanuel-borges-moraes-4a30301a0/" target="_blank" rel="noreferrer" class="sfx"><span class="k">&gt; LINKEDIN</span><span class="v">Emanuel Borges Moraes ↗</span></a>
-      </div>
-    </div>
-  </div></section>
-
-  <footer><div class="wrap foot-in">
-    <div class="foot-sig"><span data-i18n="foot_by">Desenvolvido por</span> <span class="name">Emanuel Borges Moraes</span> <span class="heart">◆</span></div>
-    <div class="foot-links">
-      <a href="https://github.com/EmanuelBmoraes7" target="_blank" rel="noreferrer" class="sfx">GitHub</a>
-      <a href="https://www.linkedin.com/in/emanuel-borges-moraes-4a30301a0/" target="_blank" rel="noreferrer" class="sfx">LinkedIn</a>
-      <a href="https://wa.me/5563999570506" target="_blank" rel="noreferrer" class="sfx">WhatsApp</a>
-      <a href="mailto:emanuelborgesmoraes@gmail.com" class="sfx">E-mail</a>
-    </div>
-    <div class="c">© 2026 · Palmas — Tocantins, BR · <span class="neon">Powered by Neon Code</span></div>
-  </div></footer>
-</main>
-
-<div id="modal"><div class="box" id="modal-box"></div></div>
+  </template>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="assets/js/app.js"></script>

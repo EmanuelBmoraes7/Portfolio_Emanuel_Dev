@@ -15,7 +15,7 @@ Palmas — Tocantins, Brasil
 - **Estética cyberpunk** — efeito Matrix, glitch, scanlines, grid neon e hologramas.
 - **Avatar holográfico** — moldura hexagonal animada com scanline e status de "codando".
 - **WebGL** — icosaedro wireframe e nuvem de partículas com Three.js.
-- **Aba "Redes"** — seção dedicada ao projeto final de Redes na AWS (3 VMs EC2, proxy reverso com TLS, Security Groups encadeados), com diagrama da arquitetura, cards das VMs e decisões técnicas. Os textos ficam em `NET_TIERS` e `NET_DECISIONS` no `app.js`.
+- **Projeto de Redes (AWS)** — card que abre um dossiê ampliado ao projeto final de Redes na AWS (3 VMs EC2, proxy reverso com TLS, Security Groups encadeados), com diagrama da arquitetura, cards das VMs e decisões técnicas. Os textos ficam em `NET_TIERS` e `NET_DECISIONS` no `app.js`.
 - **Projetos dinâmicos** — cards filtráveis por categoria (Backend, AI, DSA, Web, Game) com modal de detalhes.
 - **Atualização automática** — repositórios novos do GitHub viram cards sozinhos (veja abaixo).
 - **Contato via WhatsApp** — formulário que monta a mensagem e abre a conversa.
